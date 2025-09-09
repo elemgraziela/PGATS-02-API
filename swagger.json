@@ -1,0 +1,114 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API de Transferências",
+    "version": "1.0.0",
+    "description": "API para login, registro, consulta de usuários e transferências."
+  },
+  "paths": {
+    "/users/register": {
+      "post": {
+        "summary": "Registrar novo usuário",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": { "type": "string" },
+                  "password": { "type": "string" }
+                },
+                "required": ["username", "password"]
+              },
+              "example": { "username": "joao", "password": "1234" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Usuário registrado com sucesso." },
+          "409": { "description": "Usuário já existe." },
+          "400": { "description": "Usuário e senha são obrigatórios." }
+        }
+      }
+    },
+    "/users/login": {
+      "post": {
+        "summary": "Login de usuário",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": { "type": "string" },
+                  "password": { "type": "string" }
+                },
+                "required": ["username", "password"]
+              },
+              "example": { "username": "joao", "password": "1234" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login realizado com sucesso." },
+          "401": { "description": "Usuário ou senha inválidos." },
+          "400": { "description": "Usuário e senha são obrigatórios." }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "summary": "Consulta todos os usuários",
+        "responses": {
+          "200": {
+            "description": "Lista de usuários",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "username": { "type": "string" },
+                      "favorites": { "type": "array", "items": { "type": "string" } }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transfer": {
+      "post": {
+        "summary": "Realiza transferência de valores",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from": { "type": "string" },
+                  "to": { "type": "string" },
+                  "value": { "type": "number" }
+                },
+                "required": ["from", "to", "value"]
+              },
+              "example": { "from": "joao", "to": "maria", "value": 1000 }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Transferência realizada com sucesso." },
+          "403": { "description": "Transferências para não favorecidos só podem ser menores que R$ 5.000,00." },
+          "404": { "description": "Remetente ou destinatário não encontrado." },
+          "400": { "description": "Remetente, destinatário e valor são obrigatórios." }
+        }
+      }
+    }
+  }
+}
