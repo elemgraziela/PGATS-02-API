@@ -10,7 +10,7 @@ exports.transfer = (req, res) => {
   const remetente = userRepository.findByUsername(from);
   const destinatario = userRepository.findByUsername(to);
   if (!remetente || !destinatario) {
-    return res.status(404).json({ message: 'Remetente ou destinatário não encontrado.' });
+    return res.status(400).json({ message: 'Remetente ou destinatário não encontrado.' });
   }
   const isFav = userRepository.isFavorite(from, to);
   if (!isFav && value >= 5000) {
