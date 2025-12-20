@@ -1,0 +1,12 @@
+[
+  { "username": "data_user_1", "password": "Pass1!a" },
+  { "username": "data_user_2", "password": "Pass2!a" },
+  { "username": "data_user_3", "password": "Pass3!a" },
+  { "username": "data_user_4", "password": "Pass4!a" },
+  { "username": "data_user_5", "password": "Pass5!a" },
+  { "username": "data_user_6", "password": "Pass6!a" },
+  { "username": "data_user_7", "password": "Pass7!a" },
+  { "username": "data_user_8", "password": "Pass8!a" },
+  { "username": "data_user_9", "password": "Pass9!a" },
+  { "username": "data_user_10", "password": "Pass10!a" }
+]
